@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Duplication Alert System</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data Download Duplication Alert System</h1>
+            <p class="text-light">Monitor file metadata and prevent redundant disk usage</p>
+        </header>
+
+        <div id="alert-banner"></div>
+
+        <div class="stats-container">
+            <div class="card">
+                <h3>Total Downloads</h3>
+                <p id="stat-total">0</p>
+            </div>
+            <div class="card unique">
+                <h3>Unique Files</h3>
+                <p id="stat-unique">0</p>
+            </div>
+            <div class="card duplicate">
+                <h3>Duplicate Logs</h3>
+                <p id="stat-duplicate">0</p>
+            </div>
+        </div>
+
+        <div class="workspace">
+            <div class="panel">
+                <h2 id="form-title">Log New Download</h2>
+                <form id="download-form">
+                    <input type="hidden" id="record-id">
+                    <div class="form-group">
+                        <label for="file_name">File Name</label>
+                        <input type="text" id="file_name" placeholder="e.g., lecture_01.mp4" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user_name">Student / User Name</label>
+                        <input type="text" id="user_name" placeholder="e.g., John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="file_size">File Size (MB)</label>
+                        <input type="number" step="0.01" id="file_size" placeholder="e.g., 24.5" required>
+                    </div>
+                    <button type="submit" id="submit-btn">Save Download Log</button>
+                    <button type="button" id="cancel-btn" class="btn-secondary" style="display: none;">Cancel Edit</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Download Registry Logs</h2>
+                <div class="search-box">
+                    <input type="text" id="search-input" class="form-group" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:4px;" placeholder="🔍 Search by file name, username, or date...">
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>File Name</th>
+                                <th>User</th>
+                                <th>Size</th>
+                                <th>Date/Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
